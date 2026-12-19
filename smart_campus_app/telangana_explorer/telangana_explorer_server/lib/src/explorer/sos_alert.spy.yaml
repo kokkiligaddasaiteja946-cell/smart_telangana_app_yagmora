@@ -1,0 +1,12 @@
+class: SosAlert
+table: sos_alert
+fields:
+  userId: String
+  message: String
+  latitude: double?
+  longitude: double?
+  mapsUrl: String?
+  createdAt: DateTime
+indexes:
+  sos_alert_user_created_idx:
+    fields: userId, createdAt

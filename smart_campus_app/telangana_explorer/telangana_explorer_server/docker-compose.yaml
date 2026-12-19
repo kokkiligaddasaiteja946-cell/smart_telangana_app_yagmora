@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: telangana_explorer
+      POSTGRES_PASSWORD: "b39ny8GZSnRf3LaVrQrlUQJOQhr5MRk8"
+    volumes:
+      - telangana_explorer_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: telangana_explorer_test
+      POSTGRES_PASSWORD: "0O3a7zgwQ1ALX2DnTF__6vE6cWcpS4v2"
+    volumes:
+      - telangana_explorer_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  telangana_explorer_data:
+  telangana_explorer_test_data:

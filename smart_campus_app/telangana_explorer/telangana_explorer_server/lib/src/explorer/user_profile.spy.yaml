@@ -1,0 +1,10 @@
+class: UserProfile
+table: user_profile
+fields:
+  userId: String
+  displayName: String
+  updatedAt: DateTime
+indexes:
+  user_profile_user_idx:
+    fields: userId
+    unique: true

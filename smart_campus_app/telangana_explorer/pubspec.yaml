@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - telangana_explorer_client
+  - telangana_explorer_server
+  - telangana_explorer_flutter
+

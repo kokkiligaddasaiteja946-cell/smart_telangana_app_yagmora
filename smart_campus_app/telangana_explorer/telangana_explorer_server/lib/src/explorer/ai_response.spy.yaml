@@ -1,0 +1,5 @@
+class: AiResponse
+fields:
+  text: String
+  modelUsed: String
+  provider: String

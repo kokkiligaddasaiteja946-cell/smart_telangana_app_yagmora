@@ -1,0 +1,33 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+ai:
+  - identifyPlace:
+  - planTrip:
+explorer:
+  - getProfile:
+  - updateDisplayName:
+  - listFavourites:
+  - addFavourite:
+  - removeFavourite:
+safety:
+  - listContacts:
+  - addContact:
+  - updateContact:
+  - deleteContact:
+  - logSosAlert:
+  - listRecentAlerts:
+greeting:
+  - hello:

@@ -1,0 +1,11 @@
+class: EmergencyContact
+table: emergency_contact
+fields:
+  userId: String
+  name: String
+  relation: String
+  phone: String
+  createdAt: DateTime
+indexes:
+  emergency_contact_user_idx:
+    fields: userId

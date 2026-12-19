@@ -1,0 +1,10 @@
+class: FavouritePlace
+table: favourite_place
+fields:
+  userId: String
+  placeName: String
+  savedAt: DateTime
+indexes:
+  favourite_place_user_place_idx:
+    fields: userId, placeName
+    unique: true
