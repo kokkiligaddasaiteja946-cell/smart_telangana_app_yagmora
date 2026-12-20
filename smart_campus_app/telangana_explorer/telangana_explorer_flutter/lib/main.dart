@@ -159,8 +159,8 @@ class _MainScreenState extends State<MainScreen> {
       final picker = ImagePicker();
       final XFile? image = await picker.pickImage(
         source: source,
-        imageQuality: 85,
-        maxWidth: 1600,
+        imageQuality: 78,
+        maxWidth: 1024,
       );
       if (image == null || !mounted) return;
 

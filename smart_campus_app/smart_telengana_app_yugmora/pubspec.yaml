@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - smart_telengana_app_yugmora_client
+  - smart_telengana_app_yugmora_server
+  - smart_telengana_app_yugmora_flutter
+

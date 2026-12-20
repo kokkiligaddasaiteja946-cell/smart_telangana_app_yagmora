@@ -193,18 +193,20 @@ Keep advice realistic and do not invent fictional places.
         },
     ];
 
-    final response = await http.post(
-      uri,
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey,
-      },
-      body: jsonEncode({
-        'contents': [
-          {'parts': parts},
-        ],
-      }),
-    );
+    final response = await http
+        .post(
+          uri,
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
+          body: jsonEncode({
+            'contents': [
+              {'parts': parts},
+            ],
+          }),
+        )
+        .timeout(const Duration(seconds: 25));
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw Exception('Gemini HTTP ${response.statusCode}: ${response.body}');
@@ -250,21 +252,23 @@ Keep advice realistic and do not invent fictional places.
       {'type': 'text', 'text': prompt},
     ];
 
-    final response = await http.post(
-      uri,
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-      },
-      body: jsonEncode({
-        'model': model,
-        'max_tokens': 1500,
-        'messages': [
-          {'role': 'user', 'content': content},
-        ],
-      }),
-    );
+    final response = await http
+        .post(
+          uri,
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': apiKey,
+            'anthropic-version': '2023-06-01',
+          },
+          body: jsonEncode({
+            'model': model,
+            'max_tokens': 1500,
+            'messages': [
+              {'role': 'user', 'content': content},
+            ],
+          }),
+        )
+        .timeout(const Duration(seconds: 30));
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw Exception('Claude HTTP ${response.statusCode}: ${response.body}');

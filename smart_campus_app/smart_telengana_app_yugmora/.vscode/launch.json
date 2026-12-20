@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    // If the server pubspec configures multiple Flutter apps, add an attach
+    // configuration like this for each app and add every configuration name
+    // to the compound below. Use the VM-service info file pattern
+    // `${workspaceFolder}/smart_telengana_app_yugmora_server/.dart_tool/serverpod/flutter-vm-service-info-<appId>.json`,
+    // where `<appId>` is the app's key under `serverpod.flutter_apps` in the
+    // server pubspec.
+    {
+      // Attaches to the Flutter app `serverpod start` spawns. Don't
+      // launch a second instance here - it would race for the port.
+      "name": "smart_telengana_app_yugmora_flutter",
+      "type": "dart",
+      "request": "attach",
+      "vmServiceInfoFile": "${workspaceFolder}/smart_telengana_app_yugmora_server/.dart_tool/serverpod/flutter-vm-service-info-smart_telengana_app_yugmora.json",
+      "preLaunchTask": "serverpod_start",
+      "internalConsoleOptions": "neverOpen"
+    },
+    {
+      "name": "smart_telengana_app_yugmora_server",
+      "type": "dart",
+      "request": "attach",
+      "vmServiceInfoFile": "${workspaceFolder}/smart_telengana_app_yugmora_server/.dart_tool/serverpod/vm-service-info.json",
+      "preLaunchTask": "serverpod_start",
+      "internalConsoleOptions": "neverOpen"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "smart_telengana_app_yugmora (full stack)",
+      "configurations": [
+        "smart_telengana_app_yugmora_server",
+        "smart_telengana_app_yugmora_flutter"
+      ],
+      // Stopping one session stops both; the orphan blocks re-attach.
+      "stopAll": true,
+      "presentation": {
+        "order": 1
+      }
+    }
+  ]
+}
